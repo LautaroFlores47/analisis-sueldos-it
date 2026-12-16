@@ -24,11 +24,21 @@ Usé la **Encuesta de Sueldos de sysarmy / openqube (edición 2026.1)**, que rel
 
 ## Hallazgos principales
 
-- **Cobrar en dólares hace una diferencia grande.** Los sueldos dolarizados tienen una mediana bastante más alta, y el efecto se sostiene incluso comparando gente del mismo seniority y experiencia.
-- **El salto salarial más grande es llegar a Senior.** La diferencia se agranda al subir.
-- **Hay brecha de género.** Los varones cis ganan más, y una parte de esa diferencia persiste aun controlando puesto y experiencia.
-- **La experiencia importa, pero no lo explica todo.** Se asocia al sueldo, aunque más débilmente de lo que uno esperaría: hay gente con los mismos años ganando cosas muy distintas.
-- **Los lenguajes mejor pagos son los menos comunes** (Go, Kotlin), probablemente más por el perfil de quien los usa que por el lenguaje en sí.
+> Todos los montos son sueldos brutos mensuales medianos, expresados en pesos argentinos (ARS). En el caso de los sueldos dolarizados, el monto es el equivalente en pesos.
+
+- **Cobrar en dólares hace una diferencia grande.** La mediana de los sueldos dolarizados es de ARS 4,3M contra ARS 3M de los que cobran en pesos: un **43% más**. La diferencia es estadísticamente significativa (Mann-Whitney, p < 0,001) y se sostiene en la regresión controlando seniority y experiencia.
+
+![Sueldo según dolarización](visualizations/05_boxplot_dolarizado.png)
+
+- **El salto salarial más grande es llegar a Senior.** La mediana pasa de ARS 1,7M (Junior) a ARS 2,7M (Semi-Senior) y a ARS 4,1M (Senior): un Senior gana **2,4 veces** lo que un Junior.
+
+![Sueldo según seniority](visualizations/02_boxplot_seniority.png)
+
+- **Hay brecha de género.** La mediana de varones cis es de ARS 3,45M contra ARS 2,8M de mujeres cis: los varones ganan un **23% más**. Parte de esa diferencia persiste aun controlando seniority, experiencia y dolarización.
+- **La experiencia importa, pero no lo explica todo.** La correlación con el sueldo es moderada (Spearman ρ = 0,47): hay gente con los mismos años ganando cosas muy distintas.
+- **Los lenguajes mejor pagos son los menos comunes.** Go (ARS 4,9M) y Kotlin (ARS 4,8M) encabezan la tabla, probablemente más por el perfil de quien los usa que por el lenguaje en sí.
+
+> El modelo de regresión (seniority + experiencia + dolarización) explica alrededor del 25% de la variación del sueldo: el resto depende de factores que la encuesta no mide.
 
 Una aclaración que atraviesa todo el proyecto: encontrar que dos cosas van juntas no significa que una cause la otra. Traté de mantener esa distinción en cada conclusión.
 
@@ -68,6 +78,4 @@ pip install -r requirements.txt
 - El análisis identifica asociaciones, no relaciones de causa-efecto.
 - Los sueldos en dólares están convertidos a pesos, y el valor del dólar tomado puede variar entre respuestas.
 
----
 
-Proyecto hecho con fines de aprendizaje. Cualquier comentario o corrección es bienvenido.
